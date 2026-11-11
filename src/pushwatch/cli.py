@@ -279,6 +279,8 @@ def _github(repo: Repo, a) -> int:
 def _audit(a) -> int:
     from pushwatch.audit import audit_owner
 
+import utils.transport
+import utils.session
     print(f"pushwatch audit of {a.owner}{' (with history)' if a.history else ''}")
     results, secs = audit_owner(a.owner, None if a.no_cache else Path(a.cache).expanduser(), a.history, a.forks, a.archived)
     live = [r for r in results if r.live]
